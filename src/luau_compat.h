@@ -9,6 +9,8 @@ extern "C" {
 
 void luauDisableBuiltinPcall(lua_State *L);
 
+char *luauCompile(const char *code, size_t code_len, size_t *bc_len);
+
 #ifdef __cplusplus
 }
 #endif

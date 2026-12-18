@@ -7,7 +7,7 @@
 
 #include "lua.h"
 #include "lualib.h"
-#include "luacode.h"
+#include "luau_compat.h"
 
 #include "engine_structs.h"
 #include "function_luau.h"
@@ -273,10 +273,7 @@ luauFunctionLibraryCreate(luauEngineCtx *engine_ctx, ValkeyModuleCtx *module_ctx
     *out_num_compiled_functions = 0;
 
     size_t bc_len = 0;
-    lua_CompileOptions opts = {0};
-    opts.optimizationLevel = 1;
-    opts.debugLevel = 1;
-    char *bytecode = luau_compile(code, code_len, &opts, &bc_len);
+    char *bytecode = luauCompile(code, code_len, &bc_len);
     if (!bytecode) {
         *err = ValkeyModule_CreateStringPrintf(NULL, "Error compiling function: "
                                                      "out of memory");
