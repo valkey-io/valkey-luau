@@ -61,6 +61,9 @@ target_include_directories(valkeyluau PRIVATE
     ${CMAKE_SOURCE_DIR}/deps/luau/Compiler/include
     ${CMAKE_SOURCE_DIR}/deps/luau/Common/include)
 
+target_include_directories(valkeyluau SYSTEM PRIVATE
+    ${CMAKE_SOURCE_DIR}/deps/luau/Ast/include)
+
 target_link_libraries(valkeyluau PRIVATE Luau.VM Luau.VM.Internals Luau.Compiler Luau.Ast Luau.Bytecode)
 
 if(IS_MACOS)
